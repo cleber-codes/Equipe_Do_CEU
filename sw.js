@@ -4,8 +4,8 @@ const APP_FILES = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
+  "./icon-192.png",
+  "./icon-512.png",
   "./escala_mensal_domingo_uma_folha.pdf",
   "./escala_mensal_sabados_uma_folha.pdf"
 ];

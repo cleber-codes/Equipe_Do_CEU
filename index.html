@@ -2821,9 +2821,13 @@ function printPrep(){
   #pdfScalePrintRoot .pdf-scale-title{width:100%!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:4mm!important;margin:0 0 1.5mm!important;padding:0!important;background:none!important;border:0!important;color:#fff!important;text-align:center!important;font:800 18pt/1 Arial,sans-serif!important;white-space:nowrap!important}
   #pdfScalePrintRoot .pdf-scale-title:before,#pdfScalePrintRoot .pdf-scale-title:after{content:""!important;display:block!important;flex:1 1 auto!important;height:1.2mm!important;background:#078bd0!important;border-radius:2mm!important}
   #pdfScalePrintRoot .pdf-scale-title span{display:inline-block!important;min-width:48%!important;padding:1.5mm 5mm!important;border-radius:7mm!important;background:#082653!important;color:#fff!important}
-  #pdfScalePrintRoot table{width:100%!important;margin:0!important;padding:0!important;border:1.2px solid #082653!important;border-radius:3mm!important;border-collapse:separate!important;border-spacing:0!important;overflow:hidden!important;table-layout:fixed!important;background:#fff!important;color:#071f45!important}
-  #pdfScalePrintRoot th,#pdfScalePrintRoot td{box-sizing:border-box!important;border:0!important;border-right:1px solid #078bd0!important;border-bottom:1px solid #d1e5f2!important;padding:1mm 2mm!important;vertical-align:middle!important;overflow:hidden!important}
-  #pdfScalePrintRoot tr>*:last-child{border-right:0!important}
+  #pdfScalePrintRoot table{width:100%!important;min-width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;border:1.2px solid #082653!important;border-radius:3mm!important;border-collapse:separate!important;border-spacing:0!important;overflow:hidden!important;table-layout:fixed!important;background:#fff!important;color:#071f45!important}
+  #pdfScalePrintRoot table col{width:20%!important}
+  #pdfScalePrintRoot table.pdf-saturday-table col{width:20%!important}
+  #pdfScalePrintRoot table.pdf-sunday-table col{width:50%!important}
+  #pdfScalePrintRoot th,#pdfScalePrintRoot td{box-sizing:border-box!important;width:auto!important;min-width:0!important;max-width:none!important;border:0!important;border-right:1px solid #078bd0!important;border-bottom:1px solid #d1e5f2!important;padding:1mm 2mm!important;vertical-align:middle!important;overflow:hidden!important}
+  #pdfScalePrintRoot tr>*:not(:first-child){border-left:1px solid #078bd0!important}
+  #pdfScalePrintRoot tr>*:last-child{border-right:1px solid #078bd0!important}
   #pdfScalePrintRoot tbody tr:last-child>*{border-bottom:0!important}
   #pdfScalePrintRoot thead th{height:8mm!important;background:#082653!important;color:#fff!important;text-align:center!important;text-transform:uppercase!important;font:800 11.5pt/1 Arial,sans-serif!important;border-bottom:1px solid #078bd0!important}
   #pdfScalePrintRoot .pdf-spacer{display:none!important}
@@ -2861,7 +2865,10 @@ function printPrep(){
       }
     }
     const title=kind==='saturday'?'ESCALA MENSAL':'ESCALA MENSAL DOMINGO';
-    return `<section class="pdf-scale-page"><h1 class="pdf-scale-title"><span>${title}</span></h1><table><thead><tr>${headers}</tr></thead><tbody>${body}</tbody></table></section>`;
+    const columnCount=data.length;
+    const columns=Array.from({length:columnCount},()=>'<col>').join('');
+    const tableClass=kind==='saturday'?'pdf-saturday-table':'pdf-sunday-table';
+    return `<section class="pdf-scale-page"><h1 class="pdf-scale-title"><span>${title}</span></h1><table class="${tableClass}"><colgroup>${columns}</colgroup><thead><tr>${headers}</tr></thead><tbody>${body}</tbody></table></section>`;
   }
   window.printMonthly=function(){
     if(typeof window.renderMonthly==='function')window.renderMonthly();
@@ -3269,6 +3276,18 @@ function printPrep(){
     outline: 0 !important;
     box-shadow: none !important;
     background: none !important;
+  }
+}
+</style>
+
+
+<style id="prep-saturday-sunday-divider-match-monthly-blue">
+/* Preparatória: divisória central entre SÁBADOS e DOMINGOS,
+   no mesmo azul e espessura usados nas divisórias da escala mensal.
+   Aplicada aos três blocos mensais; nenhum outro elemento é alterado. */
+@media print {
+  body.print-prep-v67 #prepPrintRoot .prep-month-columns > div + div {
+    border-left: 1px solid #078bd0 !important;
   }
 }
 </style>

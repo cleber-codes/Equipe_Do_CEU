@@ -1,0 +1,7 @@
+EQUIPE DO CÉU — ATUALIZAÇÃO DAS ESCALAS NA ABA PREPARATÓRIA
+
+Esta versão usa como base o index.html enviado nesta conversa.
+A única alteração funcional é a inclusão da seção “Escalas para impressão” dentro da aba Preparatória, com os dois PDFs fornecidos pelo usuário, sem recriar ou alterar seu conteúdo.
+
+Arquivos incluídos: index.html, os dois PDFs, sw.js, manifest.json e ícones do PWA.
+Substitua os arquivos correspondentes no repositório publicado, mantendo a estrutura de pastas.

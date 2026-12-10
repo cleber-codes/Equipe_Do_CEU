@@ -1,0 +1,7 @@
+EQUIPE DO CÉU — ARQUIVOS PARA O GITHUB
+
+Esta pasta contém a última versão do aplicativo, preservada, com o ícone enviado aplicado ao PWA.
+
+Para atualizar o repositório: extraia todos os arquivos desta pasta e envie/substitua mantendo a mesma estrutura de pastas. O arquivo principal é index.html. Não envie apenas o HTML: mantenha também manifest.json, sw.js, a pasta icons e os PDFs de apoio.
+
+O ícone do aplicativo está em icons/icon-192.png e icons/icon-512.png.
